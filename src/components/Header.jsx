@@ -5,10 +5,10 @@ export default function Header() {
   const { phone, logout } = useAuth();
   return (
     <header className="header">
-      <Link to="/" className="brand">User Directory</Link>
+      <Link to="/" className="brand">Directory</Link>
       <div className="header-right">
-        <span className="muted">{phone}</span>
-        <button className="btn btn-secondary" onClick={logout}>Log out</button>
+        <span className="header-phone">{phone}</span>
+        <button className="btn btn-ghost" onClick={logout}>Log out</button>
       </div>
     </header>
   );

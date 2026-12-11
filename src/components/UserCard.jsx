@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom';
+import Avatar from './Avatar.jsx';
 
 export default function UserCard({ user }) {
   return (
     <li>
-      <Link to={`/users/${user.id}`} className="card">
-        <span className="avatar" aria-hidden="true">{user.name.charAt(0)}</span>
-        <span className="card-body">
-          <strong>{user.name}</strong>
-          <span className="muted">@{user.username} · {user.email}</span>
-          <span className="muted">{user.company.name}</span>
+      <Link to={`/users/${user.id}`} className="row">
+        <Avatar user={user} />
+        <span className="row-main">
+          <span className="row-name">{user.name}</span>
+          <span className="row-sub">{user.email}</span>
         </span>
+        <span className="row-company">{user.company.name}</span>
       </Link>
     </li>
   );

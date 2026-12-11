@@ -39,6 +39,6 @@ src/
   hooks/        useFetch – loading / error / data for API calls
   pages/        LoginPage, MainPage, DetailPage
   services/     api.js (JSONPlaceholder calls), auth.js (mock login + validation)
-  utils/        filterUsers – search logic
+  utils/        filterUsers (search), person (initials, avatar colour, A–Z grouping)
   __tests__/    unit tests (validation, search) and component tests (login flow, search, error state)
 ```

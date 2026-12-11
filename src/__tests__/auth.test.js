@@ -1,5 +1,21 @@
 import { checkLogin } from '../services/auth.js';
 import filterUsers from '../utils/filterUsers.js';
+import { groupByLetter, initials } from '../utils/person.js';
+
+describe('person helpers', () => {
+  it('builds initials without the title', () => {
+    expect(initials('Mrs. Dennis Schulist')).toBe('DS');
+    expect(initials('Leanne Graham')).toBe('LG');
+  });
+
+  it('groups users A to Z by first letter, ignoring titles', () => {
+    const users = [{ name: 'Mrs. Dennis Schulist' }, { name: 'Chelsey Dietrich' }, { name: 'Clementine Bauch' }];
+    expect(groupByLetter(users).map(([l, list]) => [l, list.map((u) => u.name)])).toEqual([
+      ['C', ['Chelsey Dietrich', 'Clementine Bauch']],
+      ['D', ['Mrs. Dennis Schulist']],
+    ]);
+  });
+});
 
 describe('checkLogin', () => {
   it('requires a number', () => {
